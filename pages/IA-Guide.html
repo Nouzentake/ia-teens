@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de IAs — IA Teens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+
+  <!-- FUNDO DECORATIVO -->
+  <div class="bg-shapes">
+    <span class="shape circle"></span>
+    <span class="shape circle2"></span>
+    <span class="shape line"></span>
+    <span class="shape line2"></span>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="../logo.png" alt="Logo" />
+      <span>IA Teens</span>
+    </div>
+    <ul class="menu" id="menu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="./pages/problem.html">Problema</a></li>
+      <li><a href="./pages/study.html">Estudos</a></li>
+      <li><a href="../prompts.html">Prompts</a></li>
+      <li><a href="./pages/organization.html">Organização</a></li>
+      <li><a href="./pages/precautions.html">Cuidados</a></li>
+      <li><a href="./pages/IA-Guide.html" class="active">Guia IA</a></li>
+    </ul>
+    <div class="menu-toggle" id="mobile-menu">☰</div>
+  </header>
+
+  <main class="page-content">
+    <!-- ══════════════════════════
+      HERO
+    ══════════════════════════ -->
+    <section class="hero ai-guide-hero">
+      <div class="hero-content">
+        <h1>Como Escolher a <span class="glow-text">IA Certa</span><br>para Cada Tarefa</h1>
+        <p>
+          Com dezenas de IAs disponíveis, saber qual usar para cada situação
+          faz toda a diferença. Explore o guia completo por categoria,
+          compare planos gratuitos e pagos e encontre a ferramenta ideal
+          para o seu objetivo.
+        </p>
+
+        <!-- NAVEGAÇÃO POR CATEGORIA -->
+        <nav class="category-nav" aria-label="Categorias do guia">
+          <a href="#texto"        class="category-btn">✍️ Texto</a>
+          <a href="#pesquisa"     class="category-btn">🔍 Pesquisa</a>
+          <a href="#programacao"  class="category-btn">💻 Programação</a>
+          <a href="#imagem"       class="category-btn">🎨 Imagem</a>
+          <a href="#video"        class="category-btn">🎬 Vídeo</a>
+          <a href="#audio"        class="category-btn">🎵 Áudio</a>
+          <a href="#produtividade" class="category-btn">⚡ Produtividade</a>
+          <a href="#automacao"    class="category-btn">🤖 Automação</a>
+          <a href="#estudos"      class="category-btn">📚 Estudos</a>
+          <a href="#ranking"      class="category-btn">🏆 Ranking</a>
+          <a href="#recomendacao" class="category-btn">🎯 Para Você</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════
+         TABS DE RANKING (PÓDIO FREE vs PAGO)
+         Reutiliza o mesmo sistema de tabs
+         do ranking anterior
+    ══════════════════════════ -->
+    <section class="ai-section" id="ranking">
+      <div class="section-title">
+        <h2>🏆 Ranking Top 3 por Categoria</h2>
+        <p>Compare o melhor pódio entre planos gratuitos e pagos em cada área.</p>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs" id="tabs" role="tablist" aria-label="Categorias do ranking">
+        <button class="tab active" data-cat="r-texto"        role="tab" aria-selected="true"  tabindex="0">✍️ Texto</button>
+        <button class="tab"        data-cat="r-pesquisa"     role="tab" aria-selected="false" tabindex="-1">🔍 Pesquisa</button>
+        <button class="tab"        data-cat="r-codigo"       role="tab" aria-selected="false" tabindex="-1">💻 Código</button>
+        <button class="tab"        data-cat="r-imagem"       role="tab" aria-selected="false" tabindex="-1">🎨 Imagem</button>
+        <button class="tab"        data-cat="r-video"        role="tab" aria-selected="false" tabindex="-1">🎬 Vídeo</button>
+        <button class="tab"        data-cat="r-audio"        role="tab" aria-selected="false" tabindex="-1">🎵 Áudio</button>
+        <button class="tab"        data-cat="r-produtividade" role="tab" aria-selected="false" tabindex="-1">⚡ Produtividade</button>
+        <button class="tab"        data-cat="r-automacao"    role="tab" aria-selected="false" tabindex="-1">🤖 Automação</button>
+        <button class="tab"        data-cat="r-estudos"      role="tab" aria-selected="false" tabindex="-1">📚 Estudos</button>
+      </div>
+
+      <!-- ─────────────────────────────────────────
+           TEXTO
+      ───────────────────────────────────────── -->
+      <div id="r-texto" class="cat-section active" role="tabpanel" aria-hidden="false">
+        <div class="cat-header">
+          <div class="cat-title">✍️ Produção de Texto</div>
+          <div class="cat-desc">Artigos, e-mails, redações acadêmicas, roteiros e conteúdo criativo.</div>
+        </div>
+
+        <!-- FREE -->
+        <div class="plan-block">
+          <div class="plan-label free-label">🆓 Plano Gratuito</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span>
+              <span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Claude <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Anthropic</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~10–20 msgs / 5h</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Texto mais natural — menos "cara de IA"</li>
+                <li class="pro">Estrutura e coesão superiores no free</li>
+                <li class="pro">Sonnet 4.6 disponível no plano gratuito</li>
+                <li class="con">Limite apertado em horários de pico</li>
+                <li class="con">Sem geração de imagens nativa</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span>
+              <span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Gemini <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Google</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~750–1.000 req/dia</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Limite diário muito generoso</li>
+                <li class="pro">Integração com Google Docs e Drive</li>
+                <li class="con">Textos mais genéricos que Claude</li>
+                <li class="con">Exige prompts mais detalhados</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span>
+              <span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">ChatGPT <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">OpenAI</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">10 msgs/5h + mini ilimitado</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Versátil para conteúdo informal</li>
+                <li class="pro">GPT-4o mini ilimitado como fallback</li>
+                <li class="con">Tom genérico em textos formais</li>
+                <li class="con">Modelo avançado racionado</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: TechTudo (abr/2026), Aprender21 (mar/2026)</div>
+        </div>
+
+        <!-- PAGO -->
+        <div class="plan-block">
+          <div class="plan-label paid-label">💳 Plano Pago</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span>
+              <span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Claude Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Anthropic · ~R$ 110/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">5× mais msgs · Opus 4.6 incluso</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Texto mais profundo e personalizado do mercado</li>
+                <li class="pro">Extended Thinking ilimitado para docs longos</li>
+                <li class="pro">Preferido por redatores, advogados e jornalistas</li>
+                <li class="con">Sem geração de imagens nativa</li>
+                <li class="con">Preço em dólar pesa com câmbio</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span>
+              <span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">ChatGPT Plus <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">OpenAI · ~R$ 104/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Uso irrestrito · GPT-5.4 completo</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Ecossistema mais completo: texto + imagem + voz</li>
+                <li class="pro">Excelente para conteúdo institucional e roteiros</li>
+                <li class="con">Tom padronizado em uso intensivo</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span>
+              <span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">Gemini Advanced <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Google · ~R$ 114/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Ultra + 1M tokens</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor integração com Google Workspace</li>
+                <li class="pro">Contexto enorme para documentos grandes</li>
+                <li class="con">Textos menos criativos que Claude Pro</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: Exame (mai/2026), FindSkill (abr/2026)</div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────────
+           PESQUISA
+      ───────────────────────────────────────── -->
+      <div id="r-pesquisa" class="cat-section" role="tabpanel" aria-hidden="true">
+        <div class="cat-header">
+          <div class="cat-title">🔍 Pesquisa com Fontes</div>
+          <div class="cat-desc">Busca de informações recentes, checagem de fatos, referências verificáveis.</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label free-label">🆓 Plano Gratuito</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Perplexity <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Perplexity AI</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Buscas ilimitadas no modelo padrão</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Cita fontes clicáveis para cada afirmação</li>
+                <li class="pro">Varre a web em tempo real</li>
+                <li class="pro">Plano free muito generoso para pesquisa</li>
+                <li class="con">Modelos avançados bloqueados no free</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Gemini <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Google</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~750–1.000 req/dia</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Integração nativa com Google Search</li>
+                <li class="pro">Deep Research disponível no free</li>
+                <li class="con">Prioriza fontes majoritárias — menos diversidade</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">ChatGPT <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">OpenAI</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">10 msgs/5h + mini ilimitado</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Respostas didáticas e bem organizadas</li>
+                <li class="con">Citações menos transparentes que Perplexity</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: Portal Tela (mai/2026), TechTudo (mai/2026)</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label paid-label">💳 Plano Pago</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Perplexity Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Perplexity AI · ~R$ 110/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Ilimitado + GPT-4o / Claude interno</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Usa GPT-4o e Claude internamente para máxima qualidade</li>
+                <li class="pro">Ideal para pesquisa acadêmica e jornalismo</li>
+                <li class="con">Foco só em pesquisa — não substitui IA generalista</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Gemini Advanced <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Google · ~R$ 114/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Deep Research + 1M tokens</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Deep Research avançado com relatórios completos</li>
+                <li class="pro">Integração com Drive e Docs</li>
+                <li class="con">Diversidade de fontes pode ser limitada</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">ChatGPT Plus <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">OpenAI · ~R$ 104/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Busca na web inclusa · uso irrestrito</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Combina pesquisa + geração de conteúdo</li>
+                <li class="con">Citações menos detalhadas que Perplexity</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: Testei IA (mai/2026), FindSkill (abr/2026)</div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────────
+           CÓDIGO
+      ───────────────────────────────────────── -->
+      <div id="r-codigo" class="cat-section" role="tabpanel" aria-hidden="true">
+        <div class="cat-header">
+          <div class="cat-title">💻 Programação</div>
+          <div class="cat-desc">Geração de código, debugging, refatoração, testes e automação de projetos.</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label free-label">🆓 Plano Gratuito</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Claude <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Anthropic</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~10–20 msgs / 5h</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor código free (SWE-bench 53.4%)</li>
+                <li class="pro">Mantém contexto em sessões longas</li>
+                <li class="con">Limite de mensagens apertado para projetos grandes</li>
+                <li class="con">Claude Code (terminal) exige plano pago</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">DeepSeek <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">DeepSeek AI</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Generoso (sem limite fixo anunciado)</span></div>
+              <ul class="pros-cons">
+                <li class="pro">DeepSeek-V3 e R1 gratuitos</li>
+                <li class="pro">90% no LiveCodeBench — ótimo para lógica</li>
+                <li class="con">Lento em horários de pico global</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">ChatGPT <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">OpenAI</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">10 msgs/5h + mini ilimitado</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Bom para scripts e snippets simples</li>
+                <li class="con">Perde para Claude e DeepSeek em projetos maiores</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: Aprender21 (mar/2026), Exame (mai/2026)</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label paid-label">💳 Plano Pago</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Claude Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Anthropic · ~R$ 110/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Claude Code incluso · Opus 4.7 disponível</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Claude Code executa projetos com autonomia total</li>
+                <li class="pro">Líder no SWE-Bench Pro (64,3%)</li>
+                <li class="pro">4% dos commits públicos do GitHub via Claude Code</li>
+                <li class="con">Claude Code no terminal tem curva de aprendizado</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">ChatGPT Plus <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">OpenAI · ~R$ 104/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Codex integrado · uso irrestrito</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Automação agêntica muito madura</li>
+                <li class="pro">Integração com VS Code, GitHub e plugins</li>
+                <li class="con">Ligeiramente atrás em projetos complexos</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">Gemini Advanced <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Google · ~R$ 114/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Google Cloud e BigQuery integrados</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor para ambientes Google Cloud / Firebase</li>
+                <li class="con">Inferior em refatoração de projetos longos</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: Entercast (mai/2026), Postry (abr/2026)</div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────────
+           IMAGEM
+      ───────────────────────────────────────── -->
+      <div id="r-imagem" class="cat-section" role="tabpanel" aria-hidden="true">
+        <div class="cat-header">
+          <div class="cat-title">🎨 Criação de Imagem</div>
+          <div class="cat-desc">Geração a partir de texto, fotorrealismo, arte conceitual, logos e design.</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label free-label">🆓 Plano Gratuito</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Gemini ImageFX <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Google</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">20 imagens/dia sem marca d'água</span></div>
+              <ul class="pros-cons">
+                <li class="pro">20 imagens/dia sem marca d'água</li>
+                <li class="pro">Boa fidelidade ao prompt</li>
+                <li class="con">Sem controle avançado de estilo</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">MS Copilot <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Microsoft</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">15 créditos DALL-E 3 / dia</span></div>
+              <ul class="pros-cons">
+                <li class="pro">DALL-E 3 gratuito via Bing</li>
+                <li class="pro">Sem login para uso básico</li>
+                <li class="con">Apenas 15 créditos diários</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">ChatGPT <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">OpenAI</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">2 imagens/dia no plano free</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Qualidade visual consistente</li>
+                <li class="con">Apenas 2 imagens/dia — muito restrito</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: TechTudo (mar/2026), SWEN.AI (2026)</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label paid-label">💳 Plano Pago</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">ChatGPT Plus <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">OpenAI · ~R$ 104/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">GPT Image 1.5 · ilimitado no plano</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Líder no LM Arena (score 1264)</li>
+                <li class="pro">Melhor renderização de texto em imagens</li>
+                <li class="con">Menos "alma artística" que Midjourney</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Midjourney <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Midjourney · US$ 10–60/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">200+ imgs/mês por plano</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor "alma artística" do mercado</li>
+                <li class="pro">Preferido por concept artists e ilustradores</li>
+                <li class="con">Interface via Discord — menos intuitiva</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">Adobe Firefly <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Adobe · Creative Cloud</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Créditos mensais no plano pago</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Seguro para uso comercial</li>
+                <li class="pro">Integrado ao Photoshop</li>
+                <li class="con">Precisa do Creative Cloud</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: WaveSpeed (dez/2025), Asimov Academy (abr/2026)</div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────────
+           VÍDEO
+      ───────────────────────────────────────── -->
+      <div id="r-video" class="cat-section" role="tabpanel" aria-hidden="true">
+        <div class="cat-header">
+          <div class="cat-title">🎬 Criação de Vídeo</div>
+          <div class="cat-desc">Geração de vídeos a partir de texto ou imagem, clipes e marketing visual.</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label free-label">🆓 Plano Gratuito</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">PixVerse V6 <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">PixVerse</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Créditos diários · sem marca d'água</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor free para testar geração de vídeo</li>
+                <li class="pro">Áudio nativo integrado</li>
+                <li class="con">Créditos diários esgotam rápido</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Kling AI <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Kuaishou</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~66 créditos/mês grátis</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Plano free mais generoso entre os grandes</li>
+                <li class="pro">Excelente para cenas com ação</li>
+                <li class="con">Qualidade abaixo da versão Pro</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">Luma Dream <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Luma AI</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">5 gerações/mês grátis</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Geração em menos de 40 segundos</li>
+                <li class="con">Apenas 5 gerações/mês — muito restrito</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: PixVerse (abr/2026), Atlas Cloud (mai/2026)</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label paid-label">💳 Plano Pago</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Google Veo 3.1 <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Google DeepMind · via Gemini Advanced</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~$0,15/seg (fast mode)</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Qualidade cinematográfica realista</li>
+                <li class="pro">Áudio sincronizado nativo</li>
+                <li class="con">Pouco controle manual de câmera</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Runway Gen-4.5 <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Runway · a partir de US$ 12/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Créditos por plano</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Nº 1 no Video Arena Leaderboard</li>
+                <li class="pro">Director Mode 3.0 — controle de câmera</li>
+                <li class="con">Interface complexa para iniciantes</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">Kling 3.0 <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Kuaishou · ~US$ 10/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~$0,10/seg · melhor custo</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor custo-benefício premium</li>
+                <li class="pro">Clipes de até 10 segundos</li>
+                <li class="con">Qualidade abaixo de Veo 3.1</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: AI Perks (abr/2026), Atlas Cloud (mai/2026)</div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────────
+           ÁUDIO
+      ───────────────────────────────────────── -->
+      <div id="r-audio" class="cat-section" role="tabpanel" aria-hidden="true">
+        <div class="cat-header">
+          <div class="cat-title">🎵 Criação de Áudio e Música</div>
+          <div class="cat-desc">Músicas completas, trilhas instrumentais, voz sintética e jingles.</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label free-label">🆓 Plano Gratuito</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Suno AI <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Suno</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~50 músicas/dia no free</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Plano free mais generoso do mercado</li>
+                <li class="pro">Gera músicas completas em 30–90 seg</li>
+                <li class="con">Direitos comerciais não incluídos no free</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Udio <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Udio</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~100 gerações/mês no free</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Controle granular de gênero e voz</li>
+                <li class="pro">Áudio limpo com instrumentos separados</li>
+                <li class="con">Direitos comerciais bloqueados no free</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">ElevenLabs <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">ElevenLabs</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">10 min de áudio/mês no free</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor voz sintética do mercado</li>
+                <li class="pro">Ideal para narração e audiobook</li>
+                <li class="con">Apenas 10 min/mês no plano free</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: TechTudo (mar/2026), Canaltech (abr/2026)</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label paid-label">💳 Plano Pago</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Suno Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Suno · US$ 10/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">500 músicas/mês + direitos comerciais</span></div>
+              <ul class="pros-cons">
+                <li class="pro">500 músicas/mês + uso comercial incluso</li>
+                <li class="pro">Suno Studio (DAW) para editar faixas</li>
+                <li class="con">Menor controle técnico que Udio Pro</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Udio Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Udio · US$ 10/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">1.200 músicas/mês + uso comercial</span></div>
+              <ul class="pros-cons">
+                <li class="pro">1.200 músicas/mês — mais que o dobro do Suno</li>
+                <li class="pro">Controle avançado de instrumentação</li>
+                <li class="con">Interface menos intuitiva</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">ElevenLabs Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">ElevenLabs · US$ 22/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">100k caracteres/mês + clonagem de voz</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Clonagem de voz realista</li>
+                <li class="pro">API robusta para projetos maiores</li>
+                <li class="con">Focado em voz — não gera músicas completas</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: AI Perks (abr/2026), Canaltech (abr/2026)</div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────────
+           PRODUTIVIDADE
+      ───────────────────────────────────────── -->
+      <div id="r-produtividade" class="cat-section" role="tabpanel" aria-hidden="true">
+        <div class="cat-header">
+          <div class="cat-title">⚡ Produtividade</div>
+          <div class="cat-desc">Organização de tarefas, gestão de tempo, resumos e automação de rotina.</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label free-label">🆓 Plano Gratuito</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Gemini <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Google</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~750–1.000 req/dia · Flash grátis</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Integrado nativamente ao Gmail e Google Agenda</li>
+                <li class="pro">Modo Thinking gratuito e generoso</li>
+                <li class="pro">Maior limite diário entre os grandes</li>
+                <li class="con">Textos menos naturais que Claude</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Notion AI <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Notion</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">20 respostas/mês no free</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Integrado ao workspace de notas e tarefas</li>
+                <li class="pro">Resume e organiza documentos internos</li>
+                <li class="con">Apenas 20 respostas/mês — esgota rápido</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">Claude <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Anthropic</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~10–20 msgs / 5h</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Excelente para planejamento e checklists</li>
+                <li class="pro">Resposta mais estruturada que os concorrentes</li>
+                <li class="con">Sem integração nativa com apps de agenda</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: Mindtek (mai/2026), SWEN.AI (2026)</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label paid-label">💳 Plano Pago</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">ChatGPT Plus <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">OpenAI · ~R$ 104/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Texto + imagem + voz · uso irrestrito</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Ecossistema mais completo do mercado</li>
+                <li class="pro">Integração com 600+ apps via GPT Actions</li>
+                <li class="pro">Voz e análise de arquivos incluídos</li>
+                <li class="con">Custo em dólar pesa com câmbio</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Gemini Advanced <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Google · ~R$ 114/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Gemini Ultra · integração Workspace</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Gmail, Drive, Docs e Agenda integrados</li>
+                <li class="pro">Inclui geração de vídeo (Veo)</li>
+                <li class="con">Textos menos naturais que Claude Pro</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">Notion AI Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Notion · US$ 10/membro/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Respostas ilimitadas no plano pago</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor para equipes que já usam Notion</li>
+                <li class="pro">Organização de projetos integrada</li>
+                <li class="con">Limitado fora do ecossistema Notion</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: FindSkill (abr/2026), EuPresa IA (abr/2026)</div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────────
+           AUTOMAÇÃO
+      ───────────────────────────────────────── -->
+      <div id="r-automacao" class="cat-section" role="tabpanel" aria-hidden="true">
+        <div class="cat-header">
+          <div class="cat-title">🤖 Automação</div>
+          <div class="cat-desc">Fluxos automatizados, agentes autônomos, integração entre sistemas e APIs.</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label free-label">🆓 Plano Gratuito</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Make (Integromat) <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Make</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">1.000 operações/mês grátis</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Visual drag-and-drop para fluxos complexos</li>
+                <li class="pro">Integra com Claude, ChatGPT e centenas de apps</li>
+                <li class="pro">Free tier generoso para iniciar</li>
+                <li class="con">Curva de aprendizado para iniciantes</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Zapier <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Zapier</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">100 tarefas/mês · 5 zaps ativos</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Interface mais simples que Make</li>
+                <li class="pro">Integração com 6.000+ apps</li>
+                <li class="con">Apenas 100 tarefas/mês no free</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">n8n <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">n8n (self-hosted)</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Ilimitado (self-hosted)</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Open-source — ilimitado se hospedar você mesmo</li>
+                <li class="pro">Nativo para agentes de IA</li>
+                <li class="con">Requer servidor para hospedar</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: Exame Tech (2026), Canaltech (abr/2026)</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label paid-label">💳 Plano Pago</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Claude Pro + Make <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Anthropic + Make</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Claude API + Make Pro</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Agentes autônomos de múltiplas etapas</li>
+                <li class="pro">Claude executa análise + Make executa ação</li>
+                <li class="pro">Melhor combo para automação inteligente</li>
+                <li class="con">Requer configuração técnica inicial</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">ChatGPT Plus + Zapier <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">OpenAI + Zapier</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">GPT Actions + Zapier Pro</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Integração nativa do ChatGPT com Zapier</li>
+                <li class="pro">6.000+ apps acessíveis</li>
+                <li class="con">Menos controle de fluxo complexo que Make</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">n8n Cloud Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">n8n · US$ 20/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">10k execuções/mês</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Mais poderoso para automação técnica avançada</li>
+                <li class="pro">Nativo para agentes de IA com Claude e GPT</li>
+                <li class="con">Curva de aprendizado maior</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: Canaltech (abr/2026), Mindtek (mai/2026)</div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────────
+           ESTUDOS
+      ───────────────────────────────────────── -->
+      <div id="r-estudos" class="cat-section" role="tabpanel" aria-hidden="true">
+        <div class="cat-header">
+          <div class="cat-title">📚 Estudos — ENEM, Escola e Faculdade</div>
+          <div class="cat-desc">Resumos, simulados, planos de estudo, redações e revisão acadêmica.</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label free-label">🆓 Plano Gratuito</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Claude <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Anthropic</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">~10–20 msgs / 5h</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor organização visual: tabelas, timelines, mapas</li>
+                <li class="pro">Texto acadêmico coeso e com tese definida</li>
+                <li class="pro">Excelente para redação ENEM e dissertação</li>
+                <li class="con">Limite de mensagens pode travar sessões longas</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Perplexity <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Perplexity AI</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Buscas ilimitadas no padrão</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Melhor para pesquisa com fontes verificadas</li>
+                <li class="pro">Ideal para bibliografias e ABNT</li>
+                <li class="pro">Plano free generoso para pesquisa</li>
+                <li class="con">Menos eficaz para produção de texto longo</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">NotebookLM <span class="plan-tag">Free</span></div>
+              <span class="place-tag-company">Google</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">50 fontes · 500k palavras por notebook</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Ideal para estudar a partir de apostilas e PDFs</li>
+                <li class="pro">Gera áudios explicativos e FAQs</li>
+                <li class="con">Menos versátil fora de análise documental</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: TechTudo acadêmico (mai/2026), Portal Tela (mai/2026)</div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-label paid-label">💳 Plano Pago</div>
+          <div class="podium">
+            <div class="place-card gold">
+              <span class="medal">🥇</span><span class="place-badge gold-badge">1º lugar</span>
+              <div class="place-name">Claude Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Anthropic · ~R$ 110/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">5× mais msgs · Opus 4.6 incluso</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Redações longas com coesão total</li>
+                <li class="pro">Opus 4.6 para TCCs e dissertações complexas</li>
+                <li class="pro">Mantém linha argumentativa ao longo do documento</li>
+                <li class="con">Sem busca em tempo real para fontes</li>
+              </ul>
+            </div>
+            <div class="place-card silver">
+              <span class="medal">🥈</span><span class="place-badge silver-badge">2º lugar</span>
+              <div class="place-name">Perplexity Pro <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Perplexity AI · ~R$ 110/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Ilimitado + GPT-4o / Claude interno</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Fontes verificadas em tempo real</li>
+                <li class="pro">Ideal para revisão bibliográfica</li>
+                <li class="con">Não é a melhor para escrever textos longos</li>
+              </ul>
+            </div>
+            <div class="place-card bronze">
+              <span class="medal">🥉</span><span class="place-badge bronze-badge">3º lugar</span>
+              <div class="place-name">Gemini Advanced <span class="plan-tag paid">Pago</span></div>
+              <span class="place-tag-company">Google · ~R$ 114/mês</span>
+              <div class="limit-bar"><span class="limit-label">Limite:</span><span class="limit-val">Deep Research + Google Acadêmico</span></div>
+              <ul class="pros-cons">
+                <li class="pro">Deep Research gera relatórios acadêmicos completos</li>
+                <li class="pro">Acesso via Google Acadêmico</li>
+                <li class="con">Textos com menor criatividade que Claude</li>
+              </ul>
+            </div>
+          </div>
+          <div class="source-note">Fontes: TechTudo (mai/2026), FindSkill (abr/2026)</div>
+        </div>
+      </div>
+
+    </section><!-- /ranking -->
+
+
+    <!-- ══════════════════════════
+         SEÇÃO: CARDS DETALHADOS POR CATEGORIA
+         (guide completo com informações de cada IA)
+    ══════════════════════════ -->
+
+    <!-- TEXTO & CHAT -->
+    <section class="ai-section" id="texto">
+      <div class="section-title">
+        <h2>✍️ IA para Texto e Chat</h2>
+        <p>As melhores IAs para produzir conteúdo escrito, conversar e criar textos profissionais.</p>
+      </div>
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Claude</h3>
+          <p><strong>Para que serve:</strong> Escrita profissional, análise de documentos, raciocínio e conversas longas.</p>
+          <p><strong>Melhor uso:</strong> Redações, e-mails formais, artigos, TCCs e revisão de argumentos.</p>
+          <p><strong>Limitações:</strong> Sem geração de imagens nativa. Limite de mensagens no plano free.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> ~10–20 msgs / 5h</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> ~R$ 110/mês · 5× mais + Opus 4.6</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>ChatGPT</h3>
+          <p><strong>Para que serve:</strong> Criação de conteúdo versátil, textos para redes sociais, roteiros e brainstorm.</p>
+          <p><strong>Melhor uso:</strong> Conteúdo informal, posts, scripts de vídeo e geração rápida de ideias.</p>
+          <p><strong>Limitações:</strong> Tom padronizado em textos formais. Modelo avançado racionado no free.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 10 msgs/5h (GPT-5.2) + mini ilimitado</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Plus:</strong> ~R$ 104/mês · uso irrestrito</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Gemini</h3>
+          <p><strong>Para que serve:</strong> Integração com Google Workspace, síntese de documentos e tarefas do dia a dia.</p>
+          <p><strong>Melhor uso:</strong> Resumir documentos do Drive, redigir e-mails no Gmail e organizar tarefas.</p>
+          <p><strong>Limitações:</strong> Textos menos naturais que Claude. Precisa de prompts detalhados.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> ~750–1.000 req/dia</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Advanced:</strong> ~R$ 114/mês · Gemini Ultra</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PESQUISA -->
+    <section class="ai-section" id="pesquisa">
+      <div class="section-title">
+        <h2>🔍 IA para Pesquisa e Estudos</h2>
+        <p>Ferramentas para buscar informações atualizadas, citar fontes e aprofundar conhecimento.</p>
+      </div>
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Perplexity AI</h3>
+          <p><strong>Para que serve:</strong> Pesquisa com fontes verificáveis em tempo real.</p>
+          <p><strong>Melhor uso:</strong> Checagem de fatos, pesquisa acadêmica, jornalismo investigativo.</p>
+          <p><strong>Limitações:</strong> Foco em pesquisa — não substitui IA generalista para produção de texto longo.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> Buscas ilimitadas no modelo padrão</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> ~R$ 110/mês · usa GPT-4o e Claude internamente</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>NotebookLM</h3>
+          <p><strong>Para que serve:</strong> Estudo a partir de documentos enviados: PDFs, artigos e apostilas.</p>
+          <p><strong>Melhor uso:</strong> Criar FAQs, resumos e áudios explicativos de qualquer material.</p>
+          <p><strong>Limitações:</strong> Funciona apenas com os documentos que você envia — sem busca externa.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 50 fontes · 500k palavras por notebook</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Plus:</strong> Limites expandidos via Google One</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Gemini Deep Research</h3>
+          <p><strong>Para que serve:</strong> Pesquisa aprofundada com relatórios gerados automaticamente.</p>
+          <p><strong>Melhor uso:</strong> Monografias, pesquisas escolares extensas e análise de tendências.</p>
+          <p><strong>Limitações:</strong> Melhor resultado no plano pago. Fontes concentradas em sites majoritários.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> Deep Research limitado disponível</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Advanced:</strong> ~R$ 114/mês · ilimitado + 1M tokens</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROGRAMAÇÃO -->
+    <section class="ai-section" id="programacao">
+      <div class="section-title">
+        <h2>💻 IA para Programação</h2>
+        <p>As melhores IAs para escrever, depurar e refatorar código em qualquer linguagem.</p>
+      </div>
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Claude / Claude Code</h3>
+          <p><strong>Para que serve:</strong> Geração de código, refatoração, testes e automação de projetos completos.</p>
+          <p><strong>Melhor uso:</strong> Projetos grandes, debugging complexo e execução autônoma de tarefas no terminal.</p>
+          <p><strong>Limitações:</strong> Claude Code exige plano pago. Limite de mensagens no free.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> Sonnet 4.6 — SWE-bench 53.4%</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> ~R$ 110/mês · Claude Code incluso</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>GitHub Copilot</h3>
+          <p><strong>Para que serve:</strong> Autocompletar código diretamente no editor enquanto você digita.</p>
+          <p><strong>Melhor uso:</strong> Desenvolvimento diário no VS Code, completar funções e sugerir refatorações.</p>
+          <p><strong>Limitações:</strong> Plano free com limites. Funciona melhor em linguagens mais populares.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 2.000 completions/mês</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> US$ 10/mês · ilimitado</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>DeepSeek</h3>
+          <p><strong>Para que serve:</strong> Raciocínio lógico e resolução de problemas complexos de algoritmos.</p>
+          <p><strong>Melhor uso:</strong> Algoritmos, estruturas de dados, competições de programação e lógica.</p>
+          <p><strong>Limitações:</strong> Servidores instáveis com alta demanda. Sem integração com IDEs nativamente.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> DeepSeek-V3 e R1 gratuitos</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>API:</strong> Preço por token — muito acessível</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- IMAGEM -->
+    <section class="ai-section" id="imagem">
+      <div class="section-title">
+        <h2>🎨 IA para Geração de Imagens</h2>
+        <p>Crie imagens a partir de texto, edite fotos e produza arte digital com IA.</p>
+      </div>
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <span class="plan-badge paid">💳 Principalmente pago</span>
+          <h3>Midjourney</h3>
+          <p><strong>Para que serve:</strong> Arte conceitual, ilustrações únicas e projetos visuais autorais.</p>
+          <p><strong>Melhor uso:</strong> Concept art, design de personagens, capa de livros e projetos criativos.</p>
+          <p><strong>Limitações:</strong> Sem plano gratuito. Interface via Discord pode ser menos intuitiva.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Basic:</strong> US$ 10/mês · 200 imgs</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> US$ 60/mês · ilimitado + modo stealth</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>ChatGPT Image (GPT Image)</h3>
+          <p><strong>Para que serve:</strong> Geração e edição de imagens com alta fidelidade ao prompt.</p>
+          <p><strong>Melhor uso:</strong> Marketing, banners, apresentações e textos dentro de imagens.</p>
+          <p><strong>Limitações:</strong> Apenas 2 imagens/dia no free. Menos arte autoral que Midjourney.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 2 imagens/dia</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Plus:</strong> ~R$ 104/mês · ilimitado</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Adobe Firefly</h3>
+          <p><strong>Para que serve:</strong> Geração segura para uso comercial, edição no Photoshop.</p>
+          <p><strong>Melhor uso:</strong> Projetos profissionais, remoção de objetos e expansão de imagens.</p>
+          <p><strong>Limitações:</strong> Precisa de assinatura Creative Cloud para uso completo.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 25 créditos/mês</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>CC:</strong> Incluso no Creative Cloud</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VÍDEO -->
+    <section class="ai-section" id="video">
+      <div class="section-title">
+        <h2>🎬 IA para Criação de Vídeo</h2>
+        <p>Gere vídeos a partir de texto ou imagem, desde clipes curtos até cenas cinematográficas.</p>
+      </div>
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <span class="plan-badge paid">💳 Principalmente pago</span>
+          <h3>Google Veo 3.1</h3>
+          <p><strong>Para que serve:</strong> Vídeos cinematográficos de alta qualidade com áudio sincronizado.</p>
+          <p><strong>Melhor uso:</strong> Marketing, YouTube, publicidade e produções de alto impacto.</p>
+          <p><strong>Limitações:</strong> Preço por segundo pode ser alto em volume. Pouco controle manual de câmera.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pay-as-you-go:</strong> ~$0,15/seg (fast)</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Gemini Advanced:</strong> ~R$ 114/mês</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge paid">💳 Principalmente pago</span>
+          <h3>Runway Gen-4.5</h3>
+          <p><strong>Para que serve:</strong> Produção de vídeos com controle avançado de câmera e física realista.</p>
+          <p><strong>Melhor uso:</strong> Curtas-metragens, efeitos especiais e criação artística autoral.</p>
+          <p><strong>Limitações:</strong> Interface complexa. Créditos se esgotam rápido em projetos longos.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Standard:</strong> US$ 12/mês · 625 créditos</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> US$ 28/mês · 2.250 créditos</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Kling AI</h3>
+          <p><strong>Para que serve:</strong> Vídeos de até 10 segundos com excelente movimento e ação.</p>
+          <p><strong>Melhor uso:</strong> Redes sociais, reels, teasers e cenas de esporte ou dança.</p>
+          <p><strong>Limitações:</strong> Qualidade abaixo de Veo e Runway na versão gratuita.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> ~66 créditos/mês</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> ~US$ 10/mês · ~$0,10/seg</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ÁUDIO -->
+    <section class="ai-section" id="audio">
+      <div class="section-title">
+        <h2>🎵 IA para Áudio e Música</h2>
+        <p>Crie músicas completas, trilhas e voz sintética com ferramentas de IA generativa.</p>
+      </div>
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Suno AI</h3>
+          <p><strong>Para que serve:</strong> Geração de músicas completas com voz, letra e instrumentos.</p>
+          <p><strong>Melhor uso:</strong> Jingles, trilhas para vídeos, músicas personalizadas e experimentação musical.</p>
+          <p><strong>Limitações:</strong> Direitos comerciais apenas no plano pago. Menor controle técnico que Udio.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> ~50 músicas/dia</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> US$ 10/mês · 500 músicas + uso comercial</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>ElevenLabs</h3>
+          <p><strong>Para que serve:</strong> Síntese e clonagem de voz realista para narração e audiobooks.</p>
+          <p><strong>Melhor uso:</strong> Podcasts, vídeos narrados, audiobooks e dublagem de conteúdo.</p>
+          <p><strong>Limitações:</strong> Apenas 10 min/mês no free. Não gera músicas completas.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 10 min de áudio/mês</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> US$ 22/mês · 100k chars + clonagem</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Udio</h3>
+          <p><strong>Para que serve:</strong> Geração musical com controle avançado de gênero e instrumentação.</p>
+          <p><strong>Melhor uso:</strong> Criadores que precisam de músicas com estilo específico e volume alto.</p>
+          <p><strong>Limitações:</strong> Interface menos intuitiva que Suno. Áudio pode soar mais sintético.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> ~100 gerações/mês</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> US$ 10/mês · 1.200 músicas</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRODUTIVIDADE -->
+    <section class="ai-section" id="produtividade">
+      <div class="section-title">
+        <h2>⚡ IA para Produtividade</h2>
+        <p>Organize tarefas, automatize e-mails, gerencie projetos e aumente seu rendimento diário.</p>
+      </div>
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Gemini (Google Workspace)</h3>
+          <p><strong>Para que serve:</strong> Integração total com Gmail, Drive, Docs e Agenda Google.</p>
+          <p><strong>Melhor uso:</strong> Resumir e-mails, redigir respostas, criar documentos e organizar agenda.</p>
+          <p><strong>Limitações:</strong> Melhor resultado no Advanced. Textos menos naturais que Claude.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> ~750–1.000 req/dia</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Advanced:</strong> ~R$ 114/mês · Full Workspace AI</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Notion AI</h3>
+          <p><strong>Para que serve:</strong> Automatizar notas, organizar projetos e resumir documentos dentro do Notion.</p>
+          <p><strong>Melhor uso:</strong> Equipes que já usam Notion para gestão de projetos e base de conhecimento.</p>
+          <p><strong>Limitações:</strong> Limitado fora do ecossistema Notion. Apenas 20 respostas/mês no free.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 20 respostas/mês</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>AI Add-on:</strong> US$ 10/membro/mês · ilimitado</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Claude (Produtividade)</h3>
+          <p><strong>Para que serve:</strong> Planejamento, checklists, organização de rotina e análise de documentos.</p>
+          <p><strong>Melhor uso:</strong> Criar planos de estudo, organizar ideias e resumir documentos longos.</p>
+          <p><strong>Limitações:</strong> Sem integração nativa com apps de agenda. Limite de mensagens no free.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> ~10–20 msgs / 5h</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> ~R$ 110/mês · Cowork (desktop) incluso</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AUTOMAÇÃO -->
+    <section class="ai-section" id="automacao">
+      <div class="section-title">
+        <h2>🤖 IA para Automação</h2>
+        <p>Conecte apps, crie fluxos automáticos e elimine tarefas repetitivas do seu dia a dia.</p>
+      </div>
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Make (Integromat)</h3>
+          <p><strong>Para que serve:</strong> Criação visual de fluxos automáticos entre centenas de aplicativos.</p>
+          <p><strong>Melhor uso:</strong> Integrar Claude ou ChatGPT com Notion, Gmail, Sheets e sistemas internos.</p>
+          <p><strong>Limitações:</strong> Curva de aprendizado inicial. Créditos limitados no free.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 1.000 operações/mês</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> US$ 9/mês · 10k operações</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Zapier</h3>
+          <p><strong>Para que serve:</strong> Automatizar ações simples entre mais de 6.000 aplicativos.</p>
+          <p><strong>Melhor uso:</strong> Notificações automáticas, sincronização de dados e gatilhos entre apps.</p>
+          <p><strong>Limitações:</strong> Apenas 100 tarefas/mês e 5 zaps no free. Mais caro que Make em escala.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 100 tarefas/mês · 5 zaps</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> US$ 19/mês · 750 tarefas</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito (self-hosted)</span>
+          <h3>n8n</h3>
+          <p><strong>Para que serve:</strong> Automação técnica avançada com agentes de IA integrados.</p>
+          <p><strong>Melhor uso:</strong> Desenvolvedores e equipes que precisam de fluxos complexos com IA nativa.</p>
+          <p><strong>Limitações:</strong> Requer servidor para hospedar. Curva de aprendizado técnica maior.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Self-hosted:</strong> Gratuito e ilimitado</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Cloud:</strong> US$ 20/mês · 10k execuções</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ESTUDOS -->
+    <section class="ai-section" id="estudos">
+      <div class="section-title">
+        <h2>📚 IA para Estudos (ENEM, Escola e Faculdade)</h2>
+        <p>Ferramentas para estudar mais rápido, criar resumos, planejar revisões e tirar dúvidas.</p>
+      </div>
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Claude (Estudos)</h3>
+          <p><strong>Para que serve:</strong> Redações ENEM, planos de estudo, mapas mentais e revisão de conteúdo.</p>
+          <p><strong>Melhor uso:</strong> Criar cronogramas de estudo, revisar textos acadêmicos e gerar simulados.</p>
+          <p><strong>Limitações:</strong> Sem busca em tempo real para checar fontes bibliográficas.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> ~10–20 msgs / 5h</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pro:</strong> ~R$ 110/mês · sessões longas sem limite</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>NotebookLM</h3>
+          <p><strong>Para que serve:</strong> Transformar apostilas e PDFs em material de estudo interativo.</p>
+          <p><strong>Melhor uso:</strong> Carregar o livro didático e pedir resumos, FAQs e questões para revisar.</p>
+          <p><strong>Limitações:</strong> Funciona apenas com os documentos que você envia — sem busca externa.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> 50 fontes · 500k palavras por notebook</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Plus:</strong> Limites expandidos via Google One AI</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <span class="plan-badge free">🆓 Gratuito disponível</span>
+          <h3>Khanmigo (Khan Academy)</h3>
+          <p><strong>Para que serve:</strong> Tutoria de matemática, ciências e humanidades com feedback pedagógico.</p>
+          <p><strong>Melhor uso:</strong> Estudantes do ensino médio que precisam de explicações passo a passo.</p>
+          <p><strong>Limitações:</strong> Focado em conteúdos escolares — não substitui IA generalista.</p>
+          <div class="ai-plan-compare">
+            <div class="ai-plan-item"><span class="plan-dot free-dot"></span><strong>Free:</strong> Disponível via Khan Academy</div>
+            <div class="ai-plan-item"><span class="plan-dot paid-dot"></span><strong>Pago:</strong> US$ 4/mês para estudantes</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════
+         RECOMENDAÇÃO POR PERFIL
+    ══════════════════════════ -->
+    <section class="ai-section" id="recomendacao">
+      <div class="section-title">
+        <h2>🎯 Qual IA é Para Você?</h2>
+        <p>Recomendação personalizada de acordo com seu perfil e objetivo principal.</p>
+      </div>
+
+      <div class="ai-grid">
+
+        <div class="ai-card profile-card">
+          <div class="profile-icon">🎓</div>
+          <h3>Estudante</h3>
+          <p class="profile-subtitle">ENEM, escola e faculdade</p>
+          <div class="profile-recs">
+            <div class="rec-item">
+              <span class="rec-rank">1º</span>
+              <div class="rec-info">
+                <strong>Claude (Free)</strong>
+                <span>Redações e planos de estudo</span>
+              </div>
+            </div>
+            <div class="rec-item">
+              <span class="rec-rank">2º</span>
+              <div class="rec-info">
+                <strong>NotebookLM (Free)</strong>
+                <span>Estudar a partir de apostilas</span>
+              </div>
+            </div>
+            <div class="rec-item">
+              <span class="rec-rank">3º</span>
+              <div class="rec-info">
+                <strong>Perplexity (Free)</strong>
+                <span>Pesquisa com fontes verificadas</span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-tip">💡 <strong>Dica:</strong> Comece com Claude + Perplexity gratuitos. Economize o plano pago para a reta final do ENEM.</div>
+        </div>
+
+        <div class="ai-card profile-card">
+          <div class="profile-icon">💻</div>
+          <h3>Programador</h3>
+          <p class="profile-subtitle">Desenvolvimento e automação</p>
+          <div class="profile-recs">
+            <div class="rec-item">
+              <span class="rec-rank">1º</span>
+              <div class="rec-info">
+                <strong>Claude Pro + Claude Code</strong>
+                <span>Projetos completos com autonomia</span>
+              </div>
+            </div>
+            <div class="rec-item">
+              <span class="rec-rank">2º</span>
+              <div class="rec-info">
+                <strong>GitHub Copilot</strong>
+                <span>Autocompletar no VS Code</span>
+              </div>
+            </div>
+            <div class="rec-item">
+              <span class="rec-rank">3º</span>
+              <div class="rec-info">
+                <strong>DeepSeek (Free)</strong>
+                <span>Algoritmos e lógica avançada</span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-tip">💡 <strong>Dica:</strong> Claude Pro + Copilot é o combo mais adotado por devs em 2026. Claude para projetos grandes, Copilot para o dia a dia no editor.</div>
+        </div>
+
+        <div class="ai-card profile-card">
+          <div class="profile-icon">🎬</div>
+          <h3>Criador de Conteúdo</h3>
+          <p class="profile-subtitle">Redes sociais, vídeo e design</p>
+          <div class="profile-recs">
+            <div class="rec-item">
+              <span class="rec-rank">1º</span>
+              <div class="rec-info">
+                <strong>ChatGPT Plus</strong>
+                <span>Texto + imagem em um só lugar</span>
+              </div>
+            </div>
+            <div class="rec-item">
+              <span class="rec-rank">2º</span>
+              <div class="rec-info">
+                <strong>Midjourney</strong>
+                <span>Arte e identidade visual única</span>
+              </div>
+            </div>
+            <div class="rec-item">
+              <span class="rec-rank">3º</span>
+              <div class="rec-info">
+                <strong>Suno AI (Free)</strong>
+                <span>Músicas para vídeos e reels</span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-tip">💡 <strong>Dica:</strong> ChatGPT Plus é o mais versátil para criadores. Adicione Midjourney se sua identidade visual for o diferencial do canal.</div>
+        </div>
+
+        <div class="ai-card profile-card">
+          <div class="profile-icon">⚡</div>
+          <h3>Produtividade Geral</h3>
+          <p class="profile-subtitle">Trabalho, gestão e tarefas do dia a dia</p>
+          <div class="profile-recs">
+            <div class="rec-item">
+              <span class="rec-rank">1º</span>
+              <div class="rec-info">
+                <strong>Gemini (Free)</strong>
+                <span>Gmail, Drive e Agenda integrados</span>
+              </div>
+            </div>
+            <div class="rec-item">
+              <span class="rec-rank">2º</span>
+              <div class="rec-info">
+                <strong>Claude (Free)</strong>
+                <span>Análise, planejamento e texto</span>
+              </div>
+            </div>
+            <div class="rec-item">
+              <span class="rec-rank">3º</span>
+              <div class="rec-info">
+                <strong>Make (Free)</strong>
+                <span>Automatizar tarefas repetitivas</span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-tip">💡 <strong>Dica:</strong> Se você vive no Google, Gemini é gratuito e já está em todo lugar. Combine com Claude para tarefas que exigem mais profundidade.</div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h3>IA Teens</h3>
+      <p>Projeto educacional sobre o uso consciente da Inteligência Artificial nos estudos e no desenvolvimento crítico de jovens.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./pages/problem.html">Problema</a>
+        <a href="./pages/study.html">Estudos</a>
+        <a href="../prompts.html">Prompts</a>
+        <a href="./pages/organization.html">Organização</a>
+        <a href="./pages/precautions.html">Cuidados</a>
+        <a href="./pages/IA-Guide.html">Guia IA</a>
+      </div>
+      <span class="footer-copy">© 2026 IA Teens — Todos os direitos reservados</span>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA Teens | Biblioteca de Prompts</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+
+  <style>
+    /* ══════════════════════════════════════════
+       PROMPTS PAGE — estilos complementares
+       (não duplica nada do style.css)
+    ══════════════════════════════════════════ */
+
+    /* HERO menor para páginas internas */
+    .prompts-hero {
+      min-height: 60vh;
+      padding: 170px 8% 70px;
+    }
+
+    /* SEARCH */
+    .search-wrap {
+      max-width: 640px;
+      margin: 36px auto 0;
+      position: relative;
+    }
+
+    .search-wrap::before {
+      content: '🔍';
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 16px 20px 16px 50px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      outline: none;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      backdrop-filter: blur(20px);
+      transition: border-color .25s, background .25s, box-shadow .25s;
+    }
+
+    #searchInput::placeholder { color: #666; }
+
+    #searchInput:focus {
+      border-color: rgba(255,255,255,.24);
+      background: rgba(255,255,255,.08);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.05);
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin: 56px 0 0;
+      padding: 22px 32px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: #666;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(255,255,255,.08);
+    }
+
+    /* FILTER TABS */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: #888;
+      font-size: 0.86rem;
+      font-weight: 500;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      transition: all .2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(255,255,255,.20);
+      color: #e0e0e0;
+      background: rgba(255,255,255,.07);
+    }
+
+    .filter-btn.active {
+      background: #fff;
+      color: #080808;
+      border-color: #fff;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(255,255,255,.20);
+    }
+
+    /* CATEGORY BADGE */
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.03em;
+      color: #bbb;
+    }
+
+    /* LEVEL BADGE */
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.04em;
+      margin-left: 6px;
+    }
+
+    .level-badge.basico   { background: rgba(76,175,125,.10); color: #4caf7d; border: 1px solid rgba(76,175,125,.22); }
+    .level-badge.medio    { background: rgba(201,168,76,.10);  color: #c9a84c; border: 1px solid rgba(201,168,76,.22); }
+    .level-badge.avancado { background: rgba(139,159,245,.10); color: #8b9ff5; border: 1px solid rgba(139,159,245,.22); }
+
+    /* PROMPT CARD */
+    .prompt-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-height: auto;
+    }
+
+    .prompt-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-card h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 0;
+    }
+
+    /* PROMPT TEXT BOX */
+    .prompt-text-box {
+      position: relative;
+      background: rgba(0,0,0,.30);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 12px 0 16px;
+    }
+
+    .prompt-text-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8%;
+      width: 84%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);
+    }
+
+    .prompt-text {
+      font-size: 0.9rem;
+      color: #c8c8c8;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      margin: 0;
+      font-family: 'Inter', monospace;
+    }
+
+    /* VARIAVEIS HIGHLIGHT */
+    .prompt-text .var {
+      color: #8b9ff5;
+      font-weight: 600;
+    }
+
+    /* WHEN TO USE */
+    .prompt-when {
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.5;
+      padding: 8px 0 0;
+      border-top: 1px solid rgba(255,255,255,.05);
+      margin-top: 6px;
+    }
+
+    .prompt-when strong {
+      color: #999;
+      font-weight: 600;
+    }
+
+    /* COPY BTN */
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 4px;
+      padding: 12px 20px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      color: #fff;
+      font-size: 0.87rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.22);
+      transform: translateY(-2px);
+    }
+
+    .copy-btn.copied {
+      background: rgba(76,175,125,.12);
+      border-color: rgba(76,175,125,.30);
+      color: #4caf7d;
+    }
+
+    /* SECTION SEPARATOR */
+    .section-sep {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent);
+      border: none;
+      margin: 0;
+    }
+
+    /* TIP CARD (bonus) */
+    .tip-card {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-left: 3px solid rgba(255,255,255,.25);
+      margin-bottom: 48px;
+      font-size: 0.92rem;
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    .tip-card strong { color: #e0e0e0; }
+
+    /* EMPTY STATE (busca sem resultado) */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 80px 20px;
+      color: #555;
+    }
+
+    .empty-state.visible { display: block; }
+
+    .empty-state p {
+      color: #555;
+      font-size: 1rem;
+      margin-top: 12px;
+    }
+
+    /* NO-RESULT message */
+    #noResult {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      color: #555;
+      font-size: 0.95rem;
+      grid-column: 1 / -1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .prompts-hero { padding: 150px 20px 60px; }
+      .stats-bar { gap: 20px; padding: 18px 20px; }
+      .stat-num { font-size: 1.4rem; }
+      .stat-divider { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FUNDO DECORATIVO -->
+  <div class="bg-shapes">
+    <span class="shape circle"></span>
+    <span class="shape circle2"></span>
+    <span class="shape line"></span>
+    <span class="shape line2"></span>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="/logo.png" alt="Logo" />
+      <span>IA Teens</span>
+    </div>
+    <ul class="menu" id="menu">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./pages/problem.html">Problema</a></li>
+      <li><a href="./pages/study.html">Estudos</a></li>
+      <li><a href="./prompts.html" class="active">Prompts</a></li>
+      <li><a href="./pages/organization.html">Organização</a></li>
+      <li><a href="./pages/precautions.html">Cuidados</a></li>
+      <li><a href="./pages/IA-Guide.html">Guia IA</a></li>
+    </ul>
+    <div class="menu-toggle" id="mobile-menu">☰</div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- ══════════════════════
+         HERO
+    ══════════════════════ -->
+    <section class="hero prompts-hero">
+      <div class="hero-content">
+
+        <p class="hero-eyebrow">✦ Atualizado · Jun 2026</p>
+
+        <h1>Biblioteca de<br><span class="glow-text">Prompts</span></h1>
+
+        <p>
+          Prompts avançados testados em Claude, ChatGPT e Gemini.<br>
+          Copie, cole e adapte — cada variável <code style="color:#8b9ff5;font-size:.85em;background:rgba(139,159,245,.1);padding:2px 6px;border-radius:6px;">[ENTRE COLCHETES]</code> é sua para personalizar.
+        </p>
+
+        <!-- BUSCA -->
+        <div class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Pesquisar prompts... ex: redação, Python, foco" autocomplete="off" />
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-num" id="totalCount">42</span>
+            <span class="stat-label">Prompts</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">9</span>
+            <span class="stat-label">Categorias</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">3</span>
+            <span class="stat-label">IAs testadas</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════
+         FILTROS
+    ══════════════════════ -->
+    <section style="padding-top:0; padding-bottom:0; margin-bottom:16px;">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="estudos">📚 Estudos</button>
+        <button class="filter-btn" data-filter="enem">🎯 ENEM</button>
+        <button class="filter-btn" data-filter="redacao">✍️ Redação</button>
+        <button class="filter-btn" data-filter="matematica">🧮 Matemática</button>
+        <button class="filter-btn" data-filter="produtividade">📅 Produtividade</button>
+        <button class="filter-btn" data-filter="critico">🧠 Pensamento Crítico</button>
+        <button class="filter-btn" data-filter="ads">💻 Programação</button>
+        <button class="filter-btn" data-filter="carreira">🚀 Carreira</button>
+        <button class="filter-btn" data-filter="idiomas">🌎 Idiomas</button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════
+         📚 ESTUDOS GERAIS
+    ══════════════════════ -->
+    <section data-category="estudos">
+      <div class="section-title">
+        <h2>📚 Estudos Gerais</h2>
+        <p>Técnicas comprovadas de aprendizado ativo, não apenas resumos prontos.</p>
+      </div>
+
+      <div class="tip-card">
+        💡 <strong>Por que esses prompts funcionam:</strong> Eles forçam a IA a adaptar a explicação ao <em>seu</em> nível, usar a técnica de Feynman e criar atrito cognitivo — o ingrediente que transforma leitura passiva em aprendizado real.
+      </div>
+
+      <div class="cards" id="grid-estudos">
+
+        <!-- PROMPT 1 -->
+        <div class="card prompt-card" data-cat="estudos">
+          <div class="prompt-card-header">
+            <span class="category-badge">📚 Estudos</span>
+            <span class="level-badge basico">● Básico</span>
+          </div>
+          <h3>Tutor Socrático</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Você é meu tutor socrático. Quero entender [TEMA] em profundidade. NÃO me dê a resposta direta — em vez disso, faça perguntas que me guiem a descobrir o conceito por conta própria. Comece com uma pergunta simples e vá aumentando a complexidade conforme eu respondo. Se eu errar, corrija gentilmente e reformule a pergunta. Meu nível atual: [INICIANTE / INTERMEDIÁRIO / AVANÇADO].</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Quando quiser realmente entender um conceito, não só decorar. Funciona melhor em Filosofia, Matemática e Ciências.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card prompt-card" data-cat="estudos">
+          <div class="prompt-card-header">
+            <span class="category-badge">📚 Estudos</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Técnica Feynman</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Aplique a Técnica Feynman para me ensinar [TEMA]:
+1. Explique como se eu tivesse 12 anos, usando analogias do dia a dia.
+2. Identifique os pontos onde a explicação ficou confusa ou incompleta.
+3. Simplifique ainda mais esses pontos usando metáforas originais.
+4. Ao final, crie 3 perguntas que me ajudem a testar se realmente entendi.
+Não use jargões técnicos sem antes explicá-los.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Antes de uma prova para testar se você realmente domina o conteúdo ou só acha que domina.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 3 -->
+        <div class="card prompt-card" data-cat="estudos">
+          <div class="prompt-card-header">
+            <span class="category-badge">📚 Estudos</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Mapa Mental Estruturado</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Crie um mapa mental completo sobre [TEMA] em formato de texto estruturado com hierarquia clara:
+— Conceito central
+  ├── Subtema 1 → definição curta + exemplo real
+  ├── Subtema 2 → definição curta + exemplo real
+  └── Subtema 3 → definição curta + exemplo real
+
+Ao final, indique: (a) as 3 conexões mais importantes entre subtemas, (b) os erros conceituais mais comuns sobre esse tema e (c) como esse assunto aparece em provas do ENEM/vestibular.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Para organizar conteúdo extenso antes de revisão final ou para criar material de consulta rápida.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 4 -->
+        <div class="card prompt-card" data-cat="estudos">
+          <div class="prompt-card-header">
+            <span class="category-badge">📚 Estudos</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Flashcards com Revisão Espaçada</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Crie um conjunto de 15 flashcards sobre [TEMA] seguindo o sistema de revisão espaçada de Leitner:
+
+Formato de cada flashcard:
+FRENTE: [pergunta curta e direta]
+VERSO: [resposta objetiva + 1 exemplo ou dado concreto]
+DIFICULDADE: [1-Fácil / 2-Médio / 3-Difícil]
+REVISAR EM: [1 dia / 3 dias / 7 dias]
+
+Priorize conceitos que frequentemente confundem estudantes. Inclua pelo menos 3 flashcards de nível difícil com "pegadinhas" comuns em provas.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Para memorização de longo prazo. Copie para o Anki ou revise o próprio chat seguindo os intervalos indicados.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 5 -->
+        <div class="card prompt-card" data-cat="estudos">
+          <div class="prompt-card-header">
+            <span class="category-badge">📚 Estudos</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Diagnóstico de Lacunas</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Faça um diagnóstico completo do meu conhecimento sobre [TEMA]. 
+Me aplique um teste de 10 perguntas de dificuldade progressiva (2 fáceis, 4 médias, 4 difíceis). Espere minha resposta a cada pergunta antes de continuar. Ao final do teste:
+— Identifique exatamente quais lacunas tenho
+— Estime meu nível atual (0-100)
+— Crie um plano de 2 semanas para suprir as lacunas encontradas
+— Indique os 3 recursos mais eficientes para estudar cada ponto fraco</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> No início de um ciclo de estudos para saber onde investir energia, não onde já é forte.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-sep" />
+
+    <!-- ══════════════════════
+         🎯 ENEM
+    ══════════════════════ -->
+    <section data-category="enem">
+      <div class="section-title">
+        <h2>🎯 ENEM</h2>
+        <p>Prompts que simulam a lógica do ENEM — interdisciplinar, contextualizada e crítica.</p>
+      </div>
+
+      <div class="cards" id="grid-enem">
+
+        <!-- PROMPT 1 -->
+        <div class="card prompt-card" data-cat="enem">
+          <div class="prompt-card-header">
+            <span class="category-badge">🎯 ENEM</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Cronograma Personalizado ENEM</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Monte um cronograma de estudos para o ENEM 2026 com as seguintes informações:
+— Horas disponíveis por dia: [X horas]
+— Dias disponíveis na semana: [ex: seg a sex]
+— Meses até a prova: [X meses]
+— Matérias com maior dificuldade: [liste aqui]
+— Matérias com maior facilidade: [liste aqui]
+— Meta de nota por área: [ex: CN=700, CH=750, LC=680, MT=600]
+
+Gere: (1) divisão semanal com horários, (2) ordem de prioridade por peso na nota, (3) estratégia para as últimas 2 semanas antes da prova, (4) o que NUNCA estudar na véspera.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> No início da preparação. Refaça a cada mês para ajustar à evolução.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card prompt-card" data-cat="enem">
+          <div class="prompt-card-header">
+            <span class="category-badge">🎯 ENEM</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Simulador de Questão ENEM Real</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Crie 5 questões no estilo exato do ENEM sobre [ASSUNTO], seguindo estes critérios obrigatórios:
+— Use texto-base (notícia, poema, gráfico descrito, lei ou charge) antes de cada questão
+— As alternativas devem ser plausíveis — evite "distratores óbvios"
+— Pelo menos 2 questões devem ser interdisciplinares (conecte [ASSUNTO] com [OUTRA ÁREA])
+— Sinaliza a dificuldade: fácil / médio / difícil / muito difícil
+— Após as questões, apresente o gabarito comentado com: (a) por que a correta é correta, (b) por que cada distrator é errado, (c) qual competência do ENEM essa questão avalia.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Para treinar no formato real do ENEM. Mais eficaz do que resolver questões sem gabarito comentado.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 3 -->
+        <div class="card prompt-card" data-cat="enem">
+          <div class="prompt-card-header">
+            <span class="category-badge">🎯 ENEM</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Mapa de Conteúdos por Área</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Faça uma análise completa de [ÁREA DO ENEM: Ciências da Natureza / Ciências Humanas / Linguagens / Matemática]:
+1. Liste os 20 assuntos mais recorrentes nos últimos 5 anos do ENEM
+2. Para cada assunto, indique: frequência de aparição (alta/média/baixa), dificuldade média das questões e tempo estimado para dominar
+3. Sugira a ordem de estudo do mais ao menos rentável (relação tempo × pontos)
+4. Aponte os 5 "assuntos surpresa" que aparecem raramente mas tiram muita gente quando aparecem</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Para escolher onde investir energia quando o tempo é curto. Foco em rentabilidade, não em completude.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 4 -->
+        <div class="card prompt-card" data-cat="enem">
+          <div class="prompt-card-header">
+            <span class="category-badge">🎯 ENEM</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Simulação de Prova Completa</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Vou fazer uma simulação da prova do ENEM. Você vai:
+1. Me aplicar 10 questões de [ÁREA], uma por vez
+2. Esperar minha resposta antes de passar para a próxima
+3. Não revelar se errei até eu terminar todas as 10
+4. Ao final: calcular meu % de acerto, identificar padrão de erros, dizer se meu ritmo seria compatível com o tempo da prova real e criar um plano de revisão focado nos erros
+
+Comece agora com a questão 1. Nível: [BÁSICO / MÉDIO / DIFÍCIL].</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Uma vez por semana como se fosse a prova real. O segredo é simular a pressão do tempo.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-sep" />
+
+    <!-- ══════════════════════
+         ✍️ REDAÇÃO
+    ══════════════════════ -->
+    <section data-category="redacao">
+      <div class="section-title">
+        <h2>✍️ Redação</h2>
+        <p>Do esquema à nota 960 — prompts que trabalham as 5 competências do ENEM.</p>
+      </div>
+
+      <div class="cards" id="grid-redacao">
+
+        <!-- PROMPT 1 -->
+        <div class="card prompt-card" data-cat="redacao">
+          <div class="prompt-card-header">
+            <span class="category-badge">✍️ Redação</span>
+            <span class="level-badge basico">● Básico</span>
+          </div>
+          <h3>Esqueleto Argumentativo</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Crie um esqueleto completo de redação dissertativa-argumentativa sobre [TEMA] no modelo ENEM:
+
+INTRODUÇÃO (5-7 linhas):
+— Contexto histórico ou situação-problema
+— Tese clara e direta
+
+DESENVOLVIMENTO 1 (10-12 linhas):
+— Argumento: [gere o melhor argumento]
+— Repertório sociocultural: [cite dado, lei, autor ou evento]
+— Conclusão parcial conectada à tese
+
+DESENVOLVIMENTO 2 (10-12 linhas):
+— Contra-argumento ou complemento
+— Repertório diferente do anterior
+— Conclusão parcial
+
+CONCLUSÃO (5-7 linhas):
+— Retomada da tese sem repetir palavras
+— Proposta de intervenção com: agente + ação + meio + finalidade + detalhamento</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Para treinar a estrutura antes de escrever a redação completa. O esqueleto elimina o "branco" na hora de começar.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card prompt-card" data-cat="redacao">
+          <div class="prompt-card-header">
+            <span class="category-badge">✍️ Redação</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Correção nas 5 Competências</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Corrija minha redação usando exatamente os critérios do ENEM. Dê uma nota de 0 a 200 para cada competência:
+
+C1 — Domínio da norma culta (gramática, ortografia, pontuação)
+C2 — Compreensão da proposta e uso do tipo dissertativo-argumentativo
+C3 — Seleção e organização de argumentos
+C4 — Mecanismos de coesão (conectivos, referências, progressão textual)
+C5 — Proposta de intervenção (agente, ação, meio, finalidade, detalhamento)
+
+Para cada competência: (a) nota justificada, (b) erros específicos com linha aproximada, (c) versão corrigida do trecho com problema, (d) dica para evitar o mesmo erro.
+
+[COLE SUA REDAÇÃO AQUI]</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Após escrever cada redação de treino. A IA funciona como professor corretor disponível 24h.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 3 -->
+        <div class="card prompt-card" data-cat="redacao">
+          <div class="prompt-card-header">
+            <span class="category-badge">✍️ Redação</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Banco de Repertórios</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Crie um banco de repertórios socioculturais para usar em redações ENEM sobre [TEMA]. Para cada repertório, inclua:
+— Tipo: (lei / dado estatístico / citação de autor / evento histórico / obra cultural)
+— Conteúdo completo e preciso (sem inventar dados)
+— Como introduzir na redação (conectivo ou frase de abertura sugerida)
+— Em qual parágrafo funciona melhor
+— Risco de uso incorreto a evitar
+
+Gere pelo menos 3 repertórios de cada tipo. Priorize fontes que possam ser verificadas e que a banca considere de alto valor.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Para montar um "arsenal" antes de treinar. Evita usar sempre os mesmos repertórios gastos.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 4 -->
+        <div class="card prompt-card" data-cat="redacao">
+          <div class="prompt-card-header">
+            <span class="category-badge">✍️ Redação</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Proposta de Intervenção Nota 200</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Minha proposta de intervenção para o tema [TEMA] está assim:
+[COLE SUA PROPOSTA]
+
+Avalie se ela cumpre os 5 elementos obrigatórios do ENEM:
+✅ Agente responsável (quem vai agir?)
+✅ Ação clara (o que vai ser feito?)
+✅ Meio/modo (como vai ser feito?)
+✅ Finalidade (para quê?)
+✅ Detalhamento (como isso funciona na prática?)
+
+Reescreva a proposta corrigindo os elementos ausentes ou vagos. Em seguida, apresente 2 propostas alternativas que poderiam pontuar 200 no mesmo tema.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> A proposta de intervenção é onde mais estudantes perdem pontos. Use esse prompt para dominar essa competência.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-sep" />
+
+    <!-- ══════════════════════
+         🧮 MATEMÁTICA
+    ══════════════════════ -->
+    <section data-category="matematica">
+      <div class="section-title">
+        <h2>🧮 Matemática</h2>
+        <p>Resolução com raciocínio explícito — entender o porquê, não copiar a resposta.</p>
+      </div>
+
+      <div class="cards" id="grid-matematica">
+
+        <!-- PROMPT 1 -->
+        <div class="card prompt-card" data-cat="matematica">
+          <div class="prompt-card-header">
+            <span class="category-badge">🧮 Matemática</span>
+            <span class="level-badge basico">● Básico</span>
+          </div>
+          <h3>Resolução em Cadeia de Pensamento</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Resolva este problema de matemática usando Cadeia de Pensamento (Chain of Thought):
+[COLE O PROBLEMA]
+
+Siga exatamente esta estrutura:
+PASSO 1 — Leia o problema e identifique: o que é dado, o que é pedido e quais informações são irrelevantes
+PASSO 2 — Escolha a estratégia de resolução e justifique por que ela é a mais eficiente
+PASSO 3 — Resolva com cálculos detalhados em cada linha
+PASSO 4 — Verifique a resposta substituindo na equação original
+PASSO 5 — Explique o raciocínio em linguagem simples para um colega
+
+Ao final: aponte qual é o erro mais comum que estudantes cometem nesse tipo de questão.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Quando errar a mesma questão mais de uma vez. O PASSO 5 força você a entender, não só copiar.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card prompt-card" data-cat="matematica">
+          <div class="prompt-card-header">
+            <span class="category-badge">🧮 Matemática</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Exercícios Progressivos com Feedback</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Quero treinar [ASSUNTO DE MATEMÁTICA] com exercícios progressivos. Me aplique os exercícios desta forma:
+— Exercícios 1-3: nível fácil (conceito básico)
+— Exercícios 4-6: nível médio (1-2 passos de raciocínio)
+— Exercícios 7-9: nível difícil (múltiplos passos, armadilhas)
+— Exercício 10: nível ENEM/vestibular (contexto real)
+
+Me dê um exercício por vez. Espere minha resposta. Se eu errar: não dê a resposta — faça uma pergunta que me ajude a encontrar onde errei. Só dê a resposta completa se eu errar 3 vezes seguidas.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Em sessões focadas de 30-40 minutos. O "bloqueio de resposta" é o que mais acelera o aprendizado em matemática.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 3 -->
+        <div class="card prompt-card" data-cat="matematica">
+          <div class="prompt-card-header">
+            <span class="category-badge">🧮 Matemática</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Análise de Erro Recorrente</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Sempre erro questões de [ASSUNTO ESPECÍFICO]. Aqui está um exemplo de questão que errei e minha resposta:
+
+QUESTÃO: [cole a questão]
+MINHA RESPOSTA: [o que você respondeu]
+RESPOSTA CORRETA: [o gabarito]
+
+Faça um diagnóstico completo:
+1. Identifique exatamente onde meu raciocínio falhou
+2. Explique qual conceito fundamental estou confundindo
+3. Crie uma regra mnemônica para eu não errar mais
+4. Gere 3 questões similares com a mesma "armadilha" para eu treinar
+5. Se o erro for recorrente, sugira se o problema é de conceito, atenção ou tempo</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Para transformar erros em aprendizado sistemático — não apenas ver o gabarito e seguir em frente.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-sep" />
+
+    <!-- ══════════════════════
+         📅 PRODUTIVIDADE
+    ══════════════════════ -->
+    <section data-category="produtividade">
+      <div class="section-title">
+        <h2>📅 Organização & Produtividade</h2>
+        <p>Sistema de estudo, não só intenção. Prompts que criam estrutura real.</p>
+      </div>
+
+      <div class="cards" id="grid-produtividade">
+
+        <!-- PROMPT 1 -->
+        <div class="card prompt-card" data-cat="produtividade">
+          <div class="prompt-card-header">
+            <span class="category-badge">📅 Produtividade</span>
+            <span class="level-badge basico">● Básico</span>
+          </div>
+          <h3>Sistema de Rotina Semanal</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Crie um sistema de rotina semanal realista (não idealizado) para mim:
+— Horário que acordo: [X]
+— Horário que durmo: [X]
+— Compromissos fixos (escola, trabalho, etc.): [liste]
+— Horas disponíveis para estudar: [X horas/dia]
+— Atividades que não abro mão: [academia, série, amigos, etc.]
+— Meu maior inimigo de produtividade: [celular / sono / ansiedade / etc.]
+
+Entregue: (1) grade horária de segunda a domingo, (2) sistema de recompensas para manter consistência, (3) plano B para os dias que não der certo, (4) como medir se a rotina está funcionando depois de 2 semanas.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> No início de cada mês. O "plano B" é o que separa rotinas que funcionam das que duram 3 dias.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card prompt-card" data-cat="produtividade">
+          <div class="prompt-card-header">
+            <span class="category-badge">📅 Produtividade</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Protocolo Anti-Procrastinação</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Estou procrastinando [TAREFA ESPECÍFICA] há [X dias/semanas]. Me ajude com um protocolo de desbloqueio em 4 etapas:
+
+ETAPA 1 — DIAGNÓSTICO: faça 3 perguntas para entender a causa real da procrastinação (medo de falhar? tarefa muito grande? sem clareza por onde começar? baixa energia?)
+
+ETAPA 2 — DECOMPOSIÇÃO: quebre a tarefa em microtarefas de no máximo 15 minutos cada
+
+ETAPA 3 — PRIMEIRA AÇÃO: identifique a menor ação possível que posso fazer agora mesmo (menos de 2 minutos) para criar momentum
+
+ETAPA 4 — SISTEMA: crie um sistema de accountability para os próximos 7 dias, incluindo como lidar com recaídas sem culpa.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Quando sentir que está travado. A Etapa 3 é a mais importante — ação minúscula gera movimento.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 3 -->
+        <div class="card prompt-card" data-cat="produtividade">
+          <div class="prompt-card-header">
+            <span class="category-badge">📅 Produtividade</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Revisão Semanal (Sunday Reset)</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Faça minha revisão semanal com base nos dados abaixo:
+
+SEMANA QUE PASSOU:
+— O que consegui fazer: [liste]
+— O que não consegui: [liste]
+— Energia geral da semana: [1-10]
+— Maior distração: [descreva]
+
+Entregue:
+1. Análise honesta do que funcionou e por quê
+2. Identificação do padrão de falha mais recorrente
+3. 1 ajuste simples para a próxima semana (não 10 mudanças)
+4. Prioridades da próxima semana ordenadas por impacto
+5. Uma pergunta provocativa para eu refletir sobre minha meta maior</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Todo domingo à noite. 15 minutos de revisão valem mais do que 2 horas de planejamento sem reflexão.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-sep" />
+
+    <!-- ══════════════════════
+         🧠 PENSAMENTO CRÍTICO
+    ══════════════════════ -->
+    <section data-category="critico">
+      <div class="section-title">
+        <h2>🧠 Pensamento Crítico</h2>
+        <p>A IA erra, generaliza e tem vieses. Esses prompts te ensinam a não aceitar tudo passivamente.</p>
+      </div>
+
+      <div class="cards" id="grid-critico">
+
+        <!-- PROMPT 1 -->
+        <div class="card prompt-card" data-cat="critico">
+          <div class="prompt-card-header">
+            <span class="category-badge">🧠 Pensamento Crítico</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Advogado do Diabo</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Quero pensar criticamente sobre [TEMA / POSIÇÃO / TEXTO]. Atualize como "advogado do diabo" e apresente os melhores contra-argumentos possíveis, mesmo que você concorde com a posição original.
+
+Para cada contra-argumento:
+— Apresente a posição oposta com o máximo de rigor possível
+— Cite fontes ou exemplos que sustentam esse lado
+— Avalie o peso do argumento (forte / médio / fraco) e explique por quê
+— Diga o que seria necessário para esse contra-argumento ser refutado
+
+Ao final, dê seu veredicto: qual lado tem os argumentos mais sólidos baseados em evidências (não em opinião)?</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Antes de defender qualquer posição — em redação, debate ou projeto. Quem conhece o contra-argumento defende melhor o próprio lado.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card prompt-card" data-cat="critico">
+          <div class="prompt-card-header">
+            <span class="category-badge">🧠 Pensamento Crítico</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Detector de Vieses e Falácias</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Analise criticamente o texto/argumento abaixo e identifique:
+
+1. FALÁCIAS LÓGICAS presentes (ad hominem, homem-palha, apelo à autoridade, falsa dicotomia, etc.) — cite o trecho exato
+2. VIESES COGNITIVOS que o autor pode estar usando (viés de confirmação, ancoragem, efeito halo, etc.)
+3. INFORMAÇÕES AUSENTES que mudariam a conclusão
+4. PRESSUPOSTOS NÃO DECLARADOS por trás do argumento
+5. FORTALEZAS do argumento (o que ele acerta)
+6. VEREDITO: o argumento é sólido, parcialmente válido ou falaciosos?
+
+[COLE O TEXTO OU ARGUMENTO AQUI]</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Para analisar notícias, discursos políticos, textos de vestibular ou argumentos de colegas. Habilidade essencial em 2026.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 3 -->
+        <div class="card prompt-card" data-cat="critico">
+          <div class="prompt-card-header">
+            <span class="category-badge">🧠 Pensamento Crítico</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Auditoria da Resposta da IA</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Você acabou de me dar esta resposta: [COLE A RESPOSTA ANTERIOR DA IA]
+
+Agora faça uma auditoria crítica da sua própria resposta:
+1. Quais afirmações têm base factual sólida e quais são incertas ou contestáveis?
+2. Há algum dado que pode estar desatualizado após [DATA]?
+3. Quais perspectivas importantes você NÃO incluiu?
+4. Se um especialista crítico lesse essa resposta, qual seria sua principal objeção?
+5. Qual é a confiabilidade geral dessa resposta em uma escala de 1-10? Justifique.
+6. O que eu deveria verificar em fontes externas antes de usar essa informação?</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Sempre que receber uma resposta importante da IA. Esse prompt ensina a IA a ser honesta sobre suas próprias limitações.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-sep" />
+
+    <!-- ══════════════════════
+         💻 PROGRAMAÇÃO / ADS
+    ══════════════════════ -->
+    <section data-category="ads">
+      <div class="section-title">
+        <h2>💻 Programação & ADS</h2>
+        <p>Da lógica ao projeto real — prompts que ensinam a pensar como dev, não só copiar código.</p>
+      </div>
+
+      <div class="cards" id="grid-ads">
+
+        <!-- PROMPT 1 -->
+        <div class="card prompt-card" data-cat="ads">
+          <div class="prompt-card-header">
+            <span class="category-badge">💻 Programação</span>
+            <span class="level-badge basico">● Básico</span>
+          </div>
+          <h3>Code Review Didático</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Faça um code review do meu código como um desenvolvedor sênior ensinando um júnior:
+
+[COLE SEU CÓDIGO]
+
+Analise e comente:
+1. BUGS E ERROS: identifique problemas que causariam falha em produção
+2. QUALIDADE: o que pode ser refatorado para mais legibilidade
+3. PERFORMANCE: onde o código é ineficiente (loops desnecessários, queries N+1, etc.)
+4. BOAS PRÁTICAS: o que viola convenções da linguagem [LINGUAGEM]
+5. SEGURANÇA: vulnerabilidades potenciais (especialmente injeção, exposição de dados)
+6. O QUE FICOU BOM: reconheça o que está correto para eu saber o que manter
+
+Apresente uma versão corrigida do código com comentários explicando cada mudança.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Após terminar qualquer projeto ou exercício. Um dev que não revisa o próprio código nunca evolui.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card prompt-card" data-cat="ads">
+          <div class="prompt-card-header">
+            <span class="category-badge">💻 Programação</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Projeto Prático Guiado</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Quero construir um projeto prático para aprender [LINGUAGEM/TECNOLOGIA] do zero ao funcional em [X semanas].
+
+Meu nível atual: [INICIANTE / JÚNIOR]
+Tenho [X horas] por semana disponíveis.
+
+Monte um plano de projeto com:
+1. Nome e descrição do projeto (real, não "to-do list")
+2. Lista de funcionalidades divididas em MVP (mínimo viável) e versão completa
+3. Roteiro semanal de desenvolvimento com entregáveis concretos
+4. Para cada semana: conceitos necessários + recursos indicados + mini-desafio
+5. Critérios para saber se o projeto está bom o suficiente para portfólio
+6. Como documentar e apresentar o projeto no GitHub/LinkedIn</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> No início de cada tecnologia nova. Projeto real > tutorial passivo. Sempre.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 3 -->
+        <div class="card prompt-card" data-cat="ads">
+          <div class="prompt-card-header">
+            <span class="category-badge">💻 Programação</span>
+            <span class="level-badge avancado">● Avançado</span>
+          </div>
+          <h3>Entrevista Técnica Simulada</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Simule uma entrevista técnica para vaga de [CARGO: dev júnior / estagiário / trainee] em [ÁREA: frontend / backend / fullstack].
+
+Conduza a entrevista desta forma:
+— Comece com 3 perguntas comportamentais (cultura, trabalho em equipe, erros passados)
+— Faça 4 perguntas técnicas de nível crescente sobre [TECNOLOGIA]
+— Aplique 1 desafio de código ao vivo (resolva no chat, eu vou codando junto)
+— Ao final: avalie minha performance com nota e feedback específico
+— Liste as 3 coisas que me tirariam da vaga e as 3 que me colocariam na frente
+
+Comece com a primeira pergunta comportamental agora.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Mensalmente durante a preparação para estágio ou primeiro emprego. Simular entrevista reduz o nervosismo real em 60%.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 4 -->
+        <div class="card prompt-card" data-cat="ads">
+          <div class="prompt-card-header">
+            <span class="category-badge">💻 Programação</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Explicação de Conceito com Analogia</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Explique o conceito de [CONCEITO DE PROGRAMAÇÃO: ex: recursão, ponteiros, API REST, herança] usando:
+
+1. Uma analogia do mundo real que qualquer pessoa entenderia (sem jargão)
+2. Um exemplo mínimo em [LINGUAGEM] com no máximo 15 linhas comentadas
+3. Quando NÃO usar esse conceito (casos onde é overengineering)
+4. Os 3 erros mais comuns que iniciantes cometem com esse conceito
+5. Um mini-desafio para eu implementar sozinho e testar se entendi
+
+Nível da explicação: [INICIANTE / INTERMEDIÁRIO]</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Quando um tutorial online explica "o que" mas não "o porquê". A analogia é o que faz o conceito grudar.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-sep" />
+
+    <!-- ══════════════════════
+         🚀 CARREIRA (BONUS)
+    ══════════════════════ -->
+    <section data-category="carreira">
+      <div class="section-title">
+        <h2>🚀 Carreira & Futuro</h2>
+        <p>Da escolha do curso ao primeiro emprego — prompts para decisões que importam.</p>
+      </div>
+
+      <div class="cards" id="grid-carreira">
+
+        <!-- PROMPT 1 -->
+        <div class="card prompt-card" data-cat="carreira">
+          <div class="prompt-card-header">
+            <span class="category-badge">🚀 Carreira</span>
+            <span class="level-badge basico">● Básico</span>
+          </div>
+          <h3>Exploração de Carreira</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Me ajude a explorar possíveis carreiras com base no meu perfil:
+— Matérias que mais gosto: [liste]
+— Matérias que menos gosto: [liste]
+— Atividades que me dão energia: [ex: criar coisas, resolver problemas, ajudar pessoas]
+— O que me incomoda no trabalho alheio: [ex: rotina, trabalho solo, metas numéricas]
+— Renda que considero ideal em 5 anos: [faixa]
+
+Para as 5 carreiras mais compatíveis, mostre:
+(a) o que o profissional faz no dia a dia REAL (não na descrição bonita)
+(b) mercado de trabalho em 2026 e perspectiva para 2030
+(c) cursos mais diretos para chegar lá
+(d) quanto tempo leva para o primeiro emprego nessa área</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Em qualquer momento de dúvida sobre o futuro. Melhor usar antes de escolher o curso do que depois de 2 anos cursando errado.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card prompt-card" data-cat="carreira">
+          <div class="prompt-card-header">
+            <span class="category-badge">🚀 Carreira</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>LinkedIn & Currículo Jovem</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Estou montando meu primeiro currículo/LinkedIn. Minhas informações:
+— Nível escolar: [cursando / concluído]
+— Cursos extras: [liste qualquer coisa: cursinho, curso online, workshop]
+— Projetos pessoais: [ex: site, app, canal, iniciativa escolar]
+— Habilidades técnicas: [liste]
+— Habilidades comportamentais que tenho evidência real: [ex: organizei evento com X pessoas]
+— Área que quero trabalhar: [descreva]
+
+Crie:
+1. Resumo profissional de 3 linhas (que não seja genérico)
+2. Como transformar cada experiência em bullet point com impacto mensurável
+3. Seções que devo destacar por ter pouca experiência
+4. O que NUNCA colocar em currículo de jovem
+5. 5 estratégias para conseguir o primeiro estágio sem experiência</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Antes de mandar o currículo para qualquer vaga. O primeiro emprego é mais fácil de conseguir do que parece com o posicionamento certo.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-sep" />
+
+    <!-- ══════════════════════
+         🌎 IDIOMAS (BONUS)
+    ══════════════════════ -->
+    <section data-category="idiomas">
+      <div class="section-title">
+        <h2>🌎 Idiomas</h2>
+        <p>A IA como parceiro de conversação — o jeito mais rápido de progredir em inglês (ou qualquer idioma).</p>
+      </div>
+
+      <div class="cards" id="grid-idiomas">
+
+        <!-- PROMPT 1 -->
+        <div class="card prompt-card" data-cat="idiomas">
+          <div class="prompt-card-header">
+            <span class="category-badge">🌎 Idiomas</span>
+            <span class="level-badge basico">● Básico</span>
+          </div>
+          <h3>Parceiro de Conversação</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">You will be my English conversation partner. My current level: [BEGINNER / INTERMEDIATE / ADVANCED].
+
+Rules for our conversation:
+— Talk to me ONLY in English from now on
+— If I make a grammatical error, correct me at the end of your reply (not in the middle, to not break my flow)
+— Adjust your vocabulary to my level
+— If I use a Portuguese word, give me the English equivalent without judgment
+— After every 5 exchanges, give me: (1) a list of words I should review, (2) one grammar pattern I used incorrectly and the corrected form
+
+Topic for today: [CHOOSE A TOPIC]. Let's start! 🗣️</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Diariamente por 15 minutos. Consistência em conversação é mais eficaz do que qualquer app de idiomas.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+        <!-- PROMPT 2 -->
+        <div class="card prompt-card" data-cat="idiomas">
+          <div class="prompt-card-header">
+            <span class="category-badge">🌎 Idiomas</span>
+            <span class="level-badge medio">● Médio</span>
+          </div>
+          <h3>Vocabulário em Contexto</h3>
+          <div class="prompt-text-box">
+            <p class="prompt-text">Quero aprender 10 palavras/expressões em [IDIOMA] sobre o tema [EX: tecnologia / trabalho / cotidiano / viagem].
+
+Para cada palavra/expressão:
+1. A palavra e sua pronúncia (IPA ou aproximação fonética)
+2. Definição em português simples
+3. Dois exemplos de frase em contexto real (não "the cat is on the table")
+4. Uma "frase âncora" estranha ou engraçada para memorizar (quanto mais absurda, melhor)
+5. Nível de uso: formal, informal ou gíria
+6. Uma palavra que parece similar mas significa outra coisa (false friend se houver)
+
+Ao final, crie um mini-diálogo de 8 linhas usando pelo menos 6 das palavras aprendidas.</p>
+          </div>
+          <p class="prompt-when"><strong>Quando usar:</strong> Para expandir vocabulário de forma ativa. Frases absurdas grudam mais do que flashcards sem contexto.</p>
+          <button class="btn copy-btn">📋 Copiar Prompt</button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════
+         CTA FINAL
+    ══════════════════════ -->
+    <section class="hero" style="min-height:auto; padding:100px 8%;">
+      <div class="hero-content">
+        <h2>A IA não pensa por você.<br><span class="glow-text">Você é quem pergunta certo.</span></h2>
+        <p>
+          Prompts poderosos são perguntas poderosas. Continue desenvolvendo seu pensamento crítico — a habilidade mais valiosa do século.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="/pages/study.html">Como Estudar com IA →</a>
+          <a class="btn" href="/pages/IA-Guide.html">Guia Completo de IAs</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h3>IA Teens</h3>
+      <p>Projeto educacional sobre o uso consciente da Inteligência Artificial nos estudos e no desenvolvimento crítico de jovens.</p>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./pages/problem.html">Problema</a>
+        <a href="./pages/study.html">Estudos</a>
+        <a href="./prompts.html">Prompts</a>
+        <a href="./pages/organization.html">Organização</a>
+        <a href="./pages/precautions.html">Cuidados</a>
+        <a href="./pages/IA-Guide.html">Guia IA</a>
+      </div>
+      <span class="footer-copy">© 2026 IA Teens — Todos os direitos reservados</span>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+
+  <script>
+  /* ══════════════════════════════════════════
+     PROMPTS PAGE — lógica local
+     (complementa o script.js global)
+  ══════════════════════════════════════════ */
+
+  (function () {
+    "use strict";
+
+    const searchInput  = document.getElementById("searchInput");
+    const filterBtns   = document.querySelectorAll(".filter-btn");
+    const allCards     = document.querySelectorAll(".prompt-card");
+    const allSections  = document.querySelectorAll("section[data-category]");
+    const totalEl      = document.getElementById("totalCount");
+
+    /* ── CONTADOR TOTAL ──────────────────── */
+    if (totalEl) totalEl.textContent = allCards.length;
+
+    /* ── COPY BUTTON ─────────────────────── */
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const textEl = btn.closest(".prompt-card").querySelector(".prompt-text");
+        if (!textEl) return;
+
+        navigator.clipboard.writeText(textEl.innerText).then(() => {
+          const original = btn.innerHTML;
+          btn.innerHTML  = "✅ Copiado!";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.innerHTML = original;
+            btn.classList.remove("copied");
+          }, 1600);
+        });
+      });
+    });
+
+    /* ── FILTRO POR CATEGORIA ────────────── */
+    function applyFilter(filter) {
+      filterBtns.forEach(b => b.classList.toggle("active", b.dataset.filter === filter));
+
+      allSections.forEach(section => {
+        if (filter === "all") {
+          section.style.display = "";
+        } else {
+          section.style.display =
+            section.dataset.category === filter ? "" : "none";
+        }
+      });
+
+      // Atualiza contador
+      const visibleCards = document.querySelectorAll(
+        filter === "all"
+          ? ".prompt-card"
+          : `.prompt-card[data-cat="${filter}"]`
+      );
+      if (totalEl) totalEl.textContent = visibleCards.length;
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        searchInput.value = "";
+        applyFilter(btn.dataset.filter);
+      });
+    });
+
+    /* ── BUSCA ───────────────────────────── */
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        const value = searchInput.value.toLowerCase().trim();
+
+        // Reset filtros visuais
+        filterBtns.forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+
+        let visible = 0;
+
+        allSections.forEach(section => section.style.display = "");
+
+        allCards.forEach(card => {
+          const text  = card.innerText.toLowerCase();
+          const match = !value || text.includes(value);
+          card.style.display  = match ? "" : "none";
+          card.style.opacity  = match ? "1" : "0";
+          if (match) visible++;
+        });
+
+        if (totalEl) totalEl.textContent = visible;
+
+        // Esconde seções sem cards visíveis
+        allSections.forEach(section => {
+          const hasVisible = Array.from(
+            section.querySelectorAll(".prompt-card")
+          ).some(c => c.style.display !== "none");
+          section.style.display = hasVisible ? "" : "none";
+        });
+      });
+    }
+
+  })();
+  </script>
+
+</body>
+</html>
